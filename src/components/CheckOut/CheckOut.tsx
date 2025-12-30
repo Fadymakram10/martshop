@@ -36,7 +36,7 @@ export default function CheckOut({ cartId }: { cartId: string }) {
       phone: phonesInPut.current?.value,
       city: citysInPut.current?.value,
     }
-    const response = await fetch(`https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}?url=http://localhost:3000`, {
+    const response = await fetch(`https://ecommerce.routemisr.com/api/v1/orders/checkout-session/${cartId}?url=${window.location.origin}`, {
       method: 'post',
       body: JSON.stringify({ shippingAddres }),
       headers: {
